@@ -14,3 +14,4 @@ results/
 *.tfstate.*
 *.tfvars
 !*.example.tfvars
+*.pyc
