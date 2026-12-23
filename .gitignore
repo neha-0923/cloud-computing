@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+.venv/
+results/
+
+# Never commit credentials
+.env
+*key*.json
+*credentials*.json
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.example.tfvars

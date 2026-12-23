@@ -1,0 +1,2 @@
+# Keep samples byte-for-byte: changed line endings would change their SHA-256.
+samples/*.txt -text
