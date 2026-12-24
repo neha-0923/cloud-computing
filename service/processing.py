@@ -65,10 +65,11 @@ def process_file(client, object_name, requested=None, generation=None, use_metad
         log["analyses"] = requested
         selected = choose_analyses(requested)
         log["analyses"] = selected
+        version = str(blob.generation)  # noted now, because downloading resets it
         results = analyse_text(_read_text(blob), selected)
         output = {
             "file": object_name,
-            "generation": str(blob.generation),
+            "generation": version,
             "analyses": selected,
             "results": results,
         }

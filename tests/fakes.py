@@ -8,7 +8,7 @@ class FakeBlob:
         self.name = name
         self.data = data
         self.metadata = metadata
-        self.generation = generation
+        self.stored_generation = self.generation = generation
         self.downloads = 0
 
     @property
@@ -17,6 +17,7 @@ class FakeBlob:
 
     def download_as_bytes(self):
         self.downloads += 1
+        self.generation = None  # the real library can lose this on download
         return self.data
 
     def upload_from_string(self, data, content_type, if_generation_match):
@@ -36,7 +37,10 @@ class FakeBucket:
 
     def get_blob(self, name, generation=None):
         blob = self.blobs.get(name)
-        if blob and generation is not None and int(generation) != blob.generation:
+        if blob is None:
+            return None
+        blob.generation = blob.stored_generation
+        if generation is not None and int(generation) != blob.generation:
             return None
         return blob
 
