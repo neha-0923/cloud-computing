@@ -1,6 +1,7 @@
 """The two Cloud Run functions for COMM034 Task A2.
 
 analyse_http     called over the web, for a file already in the uploads bucket
+analyse_upload   run by Eventarc each time a file is uploaded
 """
 
 import os
@@ -36,3 +37,16 @@ def analyse_http(request):
         return process_file(get_client(), object_name, body.get("analyses"))
     except RequestError as error:
         return {"error": error.message}, error.status
+
+
+@functions_framework.cloud_event
+def analyse_upload(event):
+    """Analyse a newly uploaded file, using the choice in its metadata."""
+    file = event.data
+    try:
+        process_file(get_client(), file["name"], generation=file["generation"], use_metadata=True)
+    except RequestError:
+        # Already logged. Returning normally tells Eventarc not to retry,
+        # because the same file would be rejected again. Any other error is
+        # passed on, so that Eventarc does retry.
+        pass
