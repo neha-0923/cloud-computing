@@ -1,0 +1,17 @@
+# Left out of the upload to Cloud Run. The functions do not need these.
+.git
+.gitignore
+.gitattributes
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*key*.json
+*credentials*.json
+docs/
+results/
+samples/
+scripts/
+tests/
+pytest.ini
+requirements-dev.txt
