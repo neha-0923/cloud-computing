@@ -36,7 +36,6 @@ The second command prints a summary and writes `results/a1_results.json`.
 | `scripts/run_samples.py` | Runs all analyses on the sample files |
 | `samples/` | Lecturer-supplied files, unmodified. `.gitattributes` stops Git changing them |
 | `docs/setup-steps.md` | Google Cloud setup, step by step |
-| `docs/ai-use-log.md` | Record of generative AI use, for citation |
 
 ## A1 rules
 
